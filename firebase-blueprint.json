@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "studentInfo": {
+      "title": "Student Info",
+      "description": "Student school information",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "number"
+        },
+        "classNum": {
+          "type": "string"
+        },
+        "studentNum": {
+          "type": "string"
+        },
+        "lectureClass": {
+          "type": "string"
+        },
+        "activityTitle": {
+          "type": "string"
+        }
+      },
+      "required": ["name", "grade", "lectureClass", "activityTitle"]
+    },
+    "starData": {
+      "title": "STAR Data",
+      "description": "Detailed student response in STAR structure",
+      "type": "object",
+      "properties": {
+        "situation": {
+          "type": "string"
+        },
+        "task": {
+          "type": "string"
+        },
+        "actionRefs": {
+          "type": "string"
+        },
+        "actionThoughts": {
+          "type": "string"
+        },
+        "actionProblems": {
+          "type": "string"
+        },
+        "resultGrowth": {
+          "type": "string"
+        },
+        "resultExtension": {
+          "type": "string"
+        },
+        "selfWrite": {
+          "type": "string"
+        }
+      }
+    },
+    "submission": {
+      "title": "Student Submission",
+      "description": "Activity report submission by student",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "studentInfo": {
+          "$ref": "#/entities/studentInfo"
+        },
+        "starData": {
+          "$ref": "#/entities/starData"
+        },
+        "originalSynthesis": {
+          "type": "string"
+        },
+        "aiSynthesis": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string"
+        }
+      },
+      "required": ["id", "studentInfo", "starData", "createdAt"]
+    },
+    "settings": {
+      "title": "System Settings",
+      "description": "Teacher dashboard password and configurations",
+      "type": "object",
+      "properties": {
+        "password": {
+          "type": "string"
+        }
+      },
+      "required": ["password"]
+    }
+  },
+  "firestore": {
+    "submissions/{submissionId}": {
+      "schema": "submission",
+      "description": "Student activity report submissions"
+    },
+    "settings/teacher": {
+      "schema": "settings",
+      "description": "Teacher configuration settings like password"
+    }
+  }
+}

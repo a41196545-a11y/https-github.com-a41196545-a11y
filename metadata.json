@@ -1,0 +1,6 @@
+{
+  "name": "국제 관계의 이해 세특 활동보고서",
+  "description": "고등학교 국제 관계의 이해 과목 세특 작성을 위한 STAR 기법 기반 학생 활동보고서 제출 및 교사용 데이터 관리/수합 시스템",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
